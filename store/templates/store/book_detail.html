@@ -1,0 +1,17 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">{{ object.title }}</h2>
+        <h5 class="card-subtitle mb-2 text-muted">by {{ object.author }}</h5>
+        <p class="card-text">{{ object.description }}</p>
+        <p class="card-text"><strong>Price:</strong> ${{ object.price }}</p>
+        <p class="card-text text-success"><strong>Discounted Price:</strong> ${{ discount_price|floatformat:2 }}</p>
+        <p class="card-text"><strong>Published:</strong> {{ object.published_date }}</p>
+        <p class="card-text"><strong>Categories:</strong> {{ object.categories.all|join:", " }}</p>
+        <a href="{% url 'book-edit' object.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'book-delete' object.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+{% endblock %}
